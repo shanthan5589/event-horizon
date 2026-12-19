@@ -16,6 +16,12 @@ A retrieval-augmented generation (RAG) system for answering questions about blac
 4. The top 3 most relevant chunks are retrieved and passed to GPT-4o-mini as context.
 5. The model generates an answer grounded in the retrieved context, with citations to the source articles.
 
+## Architecture
+
+<div align="center">
+  <img src="assets/architecture_diagram.jpg" alt="Event Horizon system architecture" width="800">
+</div>
+
 ## Stack
 
 - Embeddings: OpenAI `text-embedding-3-small` (1536 dimensions)
