@@ -1,0 +1,119 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="RlnJxgxCZjYDVKYQGVJf">
+    <mxGraphModel dx="1481" dy="884" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;fontColor=#0f172a;" value="Event Horizon - System Architecture" vertex="1">
+          <mxGeometry height="34" width="800" x="40" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_offline" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;fontSize=12;fontStyle=1;fontColor=#334155;" value="" vertex="1">
+          <mxGeometry height="188" width="850" x="40" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="quanta" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.5;fontSize=12;fontColor=#0f172a;" value="&lt;b&gt;Quanta Magazine&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="210" x="64" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="wiki" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.5;fontSize=12;fontColor=#0f172a;" value="&lt;b&gt;Wikipedia&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="210" x="64" y="174" as="geometry" />
+        </mxCell>
+        <mxCell id="chunker" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.5;fontSize=12;fontColor=#0f172a;" value="&lt;b&gt;Tokenizer &amp;amp; Chunker&lt;/b&gt;&lt;br&gt;tiktoken (cl100k_base)&lt;br&gt;400 tokens - 50 overlap" vertex="1">
+          <mxGeometry height="84" width="225" x="344" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="batch_embed" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.5;fontSize=12;fontColor=#0f172a;" value="&lt;b&gt;Text Embedder&lt;/b&gt;&lt;br&gt;text-embedding-3-small&lt;br&gt;(1,536-dim vectors)" vertex="1">
+          <mxGeometry height="84" width="230" x="640" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="browser" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.5;fontSize=12;fontColor=#0f172a;" value="&lt;b&gt;User Browser&lt;/b&gt;&lt;br&gt;&lt;br&gt;Asks black-hole&lt;br&gt;physics questions&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: rgb(71, 85, 105);&quot;&gt;(Port: 7860)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="108" width="155" x="40" y="334" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_docker" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;fontSize=12;fontStyle=1;fontColor=#334155;" value="&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;DOCKER CONTAINER" vertex="1">
+          <mxGeometry height="492" width="515" x="265" y="288" as="geometry" />
+        </mxCell>
+        <mxCell id="streamlit" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.5;fontSize=12;fontColor=#0f172a;" value="&lt;b&gt;Frontend Server: Streamlit UI&lt;/b&gt; (Port 7860)&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: rgb(71, 85, 105);&quot;&gt;(Renders answer &amp;amp; source links)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="96" width="455" x="295" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="fastapi" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.5;fontSize=12;fontColor=#0f172a;align=center;spacingLeft=16;" value="&lt;b&gt;Backend Server: FastAPI + Uvicorn&lt;/b&gt; (Port 8000)&lt;br&gt;(POST /query,&amp;nbsp; GET /health)&lt;br&gt;&lt;br&gt;&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(15, 23, 42), rgb(211, 218, 234));&quot;&gt;• Rewrite follow-up via GPT-4o mini (if history non-empty)&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(15, 23, 42), rgb(211, 218, 234));&quot;&gt;• Embed question&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(15, 23, 42), rgb(211, 218, 234));&quot;&gt;• Retrieve chunks using cosine distance&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(15, 23, 42), rgb(211, 218, 234));&quot;&gt;• Generate grounded answer&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(15, 23, 42), rgb(211, 218, 234));&quot;&gt;• Append history &amp;amp; deduplicate sources by article title&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="238" width="455" x="295" y="514" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_cloud" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;fontSize=12;fontStyle=1;fontColor=#334155;" value="&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; EXTERNAL CLOUD SERVICES" vertex="1">
+          <mxGeometry height="492" width="375" x="905" y="288" as="geometry" />
+        </mxCell>
+        <mxCell id="neon_db" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=16;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.5;fontSize=12;fontColor=#0f172a;" value="&lt;b&gt;PostgreSQL + pgvector&lt;/b&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;Article Title&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(15, 23, 42), rgb(211, 218, 234));&quot;&gt;Article URL&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(15, 23, 42), rgb(211, 218, 234));&quot;&gt;Chunk Index&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(15, 23, 42), rgb(211, 218, 234));&quot;&gt;Text&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(15, 23, 42), rgb(211, 218, 234));&quot;&gt;Embedding&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="192" width="325" x="930" y="334" as="geometry" />
+        </mxCell>
+        <mxCell id="openai_box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.5;verticalAlign=top;align=center;spacingTop=8;fontSize=12;fontStyle=1;fontColor=#0f172a;" value="OpenAI API" vertex="1">
+          <mxGeometry height="194" width="325" x="930" y="558" as="geometry" />
+        </mxCell>
+        <mxCell id="openai_embed" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#475569;strokeWidth=1.2;fontSize=12;fontColor=#0f172a;" value="&lt;b&gt;text-embedding-3-small&lt;/b&gt;&lt;br&gt;Embeds query into 1,536-dim vector" vertex="1">
+          <mxGeometry height="58" width="285" x="950" y="602" as="geometry" />
+        </mxCell>
+        <mxCell id="openai_llm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#475569;strokeWidth=1.2;fontSize=12;fontColor=#0f172a;" value="&lt;b&gt;GPT-4o mini (temperature=0)&lt;/b&gt;&lt;br&gt;Query rewrite + Grounded Q&amp;amp;A" vertex="1">
+          <mxGeometry height="58" width="285" x="950" y="676" as="geometry" />
+        </mxCell>
+        <mxCell id="e_q_c" edge="1" parent="1" source="quanta" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#334155;strokeWidth=1.6;endArrow=block;endFill=1;" target="chunker">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_w_c" edge="1" parent="1" source="wiki" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#334155;strokeWidth=1.6;endArrow=block;endFill=1;" target="chunker">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c_e" edge="1" parent="1" source="chunker" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#334155;strokeWidth=1.6;endArrow=block;endFill=1;" target="batch_embed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_e_db" edge="1" parent="1" source="batch_embed" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#334155;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=11;fontColor=#0f172a;" target="neon_db" value="INSERT chunks + vectors">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="755" y="268" />
+              <mxPoint x="1010" y="268" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_b_s" edge="1" parent="1" source="browser" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#334155;strokeWidth=1.8;startArrow=block;startFill=1;endArrow=block;endFill=1;fontSize=11;fontColor=#0f172a;fontStyle=1;" target="streamlit" value=":7860">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_f_db" edge="1" parent="1" source="fastapi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#334155;strokeWidth=1.8;startArrow=block;startFill=1;endArrow=block;endFill=1;fontSize=11;fontColor=#0f172a;fontStyle=1;" target="neon_db" value="Cosine search">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="840" y="548" />
+              <mxPoint x="840" y="445" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_f_oe" edge="1" parent="1" source="fastapi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#334155;strokeWidth=1.8;startArrow=block;startFill=1;endArrow=block;endFill=1;fontSize=11;fontColor=#0f172a;fontStyle=1;" target="openai_embed" value="Embed query">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="840" y="631" />
+              <mxPoint x="840" y="631" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_f_ol" edge="1" parent="1" source="fastapi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#334155;strokeWidth=1.8;startArrow=block;startFill=1;endArrow=block;endFill=1;fontSize=11;fontColor=#0f172a;fontStyle=1;" target="openai_llm" value="Rewrite &amp; Answer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="840" y="705" />
+              <mxPoint x="840" y="705" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="iWNRgtZ07iyVeeP-dqvQ-5" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="456.5" y="436.0000000000001" as="sourcePoint" />
+            <mxPoint x="456.5" y="514" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="iWNRgtZ07iyVeeP-dqvQ-6" connectable="0" parent="iWNRgtZ07iyVeeP-dqvQ-5" style="edgeLabel;resizable=0;html=1;inheritText=1;;align=center;verticalAlign=middle;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="POST /query" vertex="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="iWNRgtZ07iyVeeP-dqvQ-7" edge="1" parent="1" source="fastapi" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.699;entryY=1.026;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.605;exitY=0.002;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="569.0049999999999" y="517.45" as="sourcePoint" />
+            <mxPoint x="569.0049999999999" y="435.996" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="iWNRgtZ07iyVeeP-dqvQ-9" connectable="0" parent="iWNRgtZ07iyVeeP-dqvQ-7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="JSON {answer, sources}" vertex="1">
+          <mxGeometry relative="1" x="-0.0015" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
